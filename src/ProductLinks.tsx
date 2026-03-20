@@ -1,23 +1,10 @@
-import React from "react";
+import React, { useState } from "react";
 
 type Product = {
   title: string;
   link: string;
   description: string;
 };
-
-const products: Product[] = [
-  {
-    title: "Product 1",
-    link: "https://amzn.to/4rbrNOw",
-    description: "Short description of Product 1.",
-  },
-  {
-    title: "Product 2",
-    link: "https://amzn.to/3ZqgrtJ",
-    description: "Short description of Product 2.",
-  },
-];
 
 const styles: { [key: string]: React.CSSProperties } = {
   body: {
@@ -59,10 +46,55 @@ const styles: { [key: string]: React.CSSProperties } = {
 };
 
 export default function ProductLinks() {
+  const [products, setProducts] = useState<Product[]>([
+    {
+      title: "Sample product",
+      link: "https://amzn.to/4rbrNOw",
+      description: "Short description of Product 1.",
+    },
+  ]);
+
+  const [title, setTitle] = useState("");
+  const [link, setLink] = useState("");
+  const [description, setDescription] = useState("");
+  const handleAddProduct = () => {
+    if (!title || !link) return;
+
+    const newProduct: Product = {
+      title,
+      link,
+      description,
+    };
+
+    setProducts([newProduct, ...products]);
+
+    // clear inputs
+    setTitle("");
+    setLink("");
+    setDescription("");
+  };
   return (
     <div style={styles.body}>
       <div style={styles.container}>
         <h1 style={styles.heading}>Our Products</h1>
+        {/* INPUT FORM */}
+        <div style={styles.card}>
+          <input
+            style={styles.input}
+            placeholder="Product Title"
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
+          />
+          <input
+            style={styles.input}
+            placeholder="Product Link"
+            value={link}
+            onChange={(e) => setLink(e.target.value)}
+          />
+          <button style={styles.button} onClick={handleAddProduct}>
+            Add Product
+          </button>
+        </div>
 
         {products.map((product, index) => (
           <div
